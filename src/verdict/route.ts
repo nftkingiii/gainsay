@@ -21,7 +21,7 @@ export function requestsFor(market: GameMarket): Request[] {
     return [
       {
         label: "NHL official",
-        minerId: "44002",
+        minerId: "3944",
         endpoint: "/query",
         payload: {},
         read: (result, meta) => fromNhlOfficial(result as Parameters<typeof fromNhlOfficial>[0], meta),
@@ -34,7 +34,7 @@ export function requestsFor(market: GameMarket): Request[] {
     return [
       {
         label: "MLB official",
-        minerId: "190014",
+        minerId: "4509",
         endpoint: "/query",
         payload: { sportId: "1", date, hydrate: "decisions" },
         read: (result, meta) => fromMlbOfficial(result as Parameters<typeof fromMlbOfficial>[0], meta),
@@ -48,7 +48,7 @@ export function requestsFor(market: GameMarket): Request[] {
     return [
       {
         label: "SportWire score, dated",
-        minerId: "7330",
+        minerId: "5391",
         endpoint: "/score",
         payload: { question },
         read: (result, meta) => {
@@ -64,7 +64,7 @@ export function requestsFor(market: GameMarket): Request[] {
     return [
       {
         label: "Takar Outcome, ESPN scoreboard",
-        minerId: "20261117",
+        minerId: "6114",
         endpoint: "/resolve",
         payload: { event },
         read: (result, meta) => {

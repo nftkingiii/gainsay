@@ -162,10 +162,10 @@ test("a dated answer for another day is rejected, not read as this game", () => 
   assert.match(verdict.rejected[0]!.reason, /2026-11-16/);
 });
 
-test("NBA markets ask miner 7330 for the dated game, never a team-only latest game", async () => {
+test("NBA markets ask SportWire (registration 5391) for the dated game, never a team-only latest game", async () => {
   const { requestsFor } = await import("../src/verdict/route.ts");
   const [req] = requestsFor(twolvesRockets);
-  assert.equal(req!.minerId, "7330");
+  assert.equal(req!.minerId, "5391");
   assert.equal(req!.endpoint, "/score");
   assert.deepEqual(Object.keys(req!.payload), ["question"]);
   assert.match(String(req!.payload.question), /Timberwolves vs Rockets, NBA, 2026-11-04/);
@@ -184,7 +184,7 @@ const superBowl = parseGameMarket({
 test("NFL markets ask Takar Outcome for the dated final score", async () => {
   const { requestsFor } = await import("../src/verdict/route.ts");
   const [req] = requestsFor(superBowl);
-  assert.equal(req!.minerId, "20261117");
+  assert.equal(req!.minerId, "6114");
   assert.equal(req!.endpoint, "/resolve");
   assert.equal(req!.payload.event, "What was the final score of Chiefs vs Eagles on 2025-02-09 (NFL)?");
 });
