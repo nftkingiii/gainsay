@@ -128,15 +128,23 @@ export function createFeed(options: {
       );
     };
     ws.onmessage = (event) => {
-      const message = JSON.parse(String(event.data)) as { params?: { result: RawLog } };
-      if (message.params) void ingest(message.params.result);
+      let message: { params?: { result: RawLog } };
+      try {
+        message = JSON.parse(String(event.data));
+      } catch {
+        return;
+      }
+      if (message.params) void ingest(message.params.result).catch((error: Error) => log(`ingest failed: ${error.message}`));
     };
     ws.onclose = () => {
       const delay = Math.min(60_000, 2_000 * 2 ** attempt);
       log(`feed socket closed, reconnecting in ${delay / 1000}s`);
       setTimeout(() => subscribe(attempt + 1), delay);
     };
-    ws.onerror = () => ws.close();
+    // A failed socket closes itself and fires onclose, which reconnects. Calling close() here made a socket that
+    // failed while connecting raise the error again from inside its own handler, recursing until the process
+    // crashed (Railway, 2026-12-16).
+    ws.onerror = () => log("feed socket error");
   }
 
   return {
